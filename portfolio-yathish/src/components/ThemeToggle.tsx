@@ -42,6 +42,9 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggleTheme}
+      data-cta="theme_toggle"
+      data-cta-type="theme_toggle"
+      data-cta-location="navbar"
       className={`relative inline-flex h-8 w-14 shrink-0 items-center rounded-full p-1 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B45309] dark:focus-visible:ring-[#FBBF24] cursor-pointer border ${
         isDark
           ? 'bg-zinc-900 border-zinc-800 text-[#FBBF24]'

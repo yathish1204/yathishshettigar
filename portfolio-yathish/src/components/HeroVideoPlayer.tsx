@@ -98,6 +98,9 @@ export function HeroVideoPlayer({ profile }: { profile: Profile }) {
             <button
               type="button"
               onClick={toggleMute}
+              data-cta={isMuted ? 'unmute_video' : 'mute_video'}
+              data-cta-type="video_control"
+              data-cta-location="hero_video"
               className="p-2.5 rounded-full bg-white/80 dark:bg-zinc-900/80 border border-zinc-200/90 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-[#B45309] dark:hover:text-[#FBBF24] hover:border-[#B45309] dark:hover:border-[#FBBF24] transition-all shadow-sm backdrop-blur-md cursor-pointer hover:scale-110 flex items-center justify-center"
               aria-label={isMuted ? 'Unmute video' : 'Mute video'}
               aria-pressed={!isMuted}
@@ -123,6 +126,9 @@ export function HeroVideoPlayer({ profile }: { profile: Profile }) {
             <button
               type="button"
               onClick={replayVideo}
+              data-cta="replay_video"
+              data-cta-type="video_control"
+              data-cta-location="hero_video"
               className="p-2.5 rounded-full bg-white/80 dark:bg-zinc-900/80 border border-zinc-200/90 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-[#B45309] dark:hover:text-[#FBBF24] hover:border-[#B45309] dark:hover:border-[#FBBF24] transition-all shadow-sm backdrop-blur-md cursor-pointer hover:scale-110 flex items-center justify-center"
               aria-label="Replay video"
             >

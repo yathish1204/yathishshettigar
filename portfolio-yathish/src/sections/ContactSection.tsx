@@ -1,4 +1,3 @@
-import React from 'react';
 import { Profile } from '@/types';
 import { SectionHeading } from '@/components/SectionHeading';
 import { PageHeader } from '@/components/PageHeader';
@@ -36,6 +35,9 @@ export function ContactSection({ profile, isPage = false }: { profile: Profile; 
                 href={`mailto:${profile.email}`}
                 title={`Send email to ${profile.email}`}
                 aria-label={`Email: ${profile.email}`}
+                data-cta="contact_email"
+                data-cta-type="mailto"
+                data-cta-location="contact"
                 className="flex items-center justify-between py-2 group cursor-pointer"
               >
                 <div className="flex items-center gap-3 min-w-0">
@@ -56,6 +58,9 @@ export function ContactSection({ profile, isPage = false }: { profile: Profile; 
                 href={`tel:${phoneTel}`}
                 title="Click to dial phone number"
                 aria-label={`Phone: ${phoneDisplay}`}
+                data-cta="contact_phone"
+                data-cta-type="tel"
+                data-cta-location="contact"
                 className="flex items-center justify-between py-2 group cursor-pointer"
               >
                 <div className="flex items-center gap-3 min-w-0">
@@ -78,6 +83,9 @@ export function ContactSection({ profile, isPage = false }: { profile: Profile; 
                 rel="noopener noreferrer"
                 title="View location on Google Maps"
                 aria-label={`Location: ${locationDisplay}`}
+                data-cta="contact_maps_location"
+                data-cta-type="external_link"
+                data-cta-location="contact"
                 className="flex items-center justify-between py-2 group cursor-pointer"
               >
                 <div className="flex items-center gap-3 min-w-0">

@@ -83,6 +83,9 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(true)}
+                  data-cta={`read_more_${project.title.toLowerCase().replace(/\s+/g, '_')}`}
+                  data-cta-type="modal"
+                  data-cta-location="project_card"
                   className="inline-flex items-center text-xs font-mono font-bold text-[#B45309] dark:text-[#FBBF24] hover:underline cursor-pointer ml-1.5 shrink-0 transition-colors align-baseline whitespace-nowrap"
                 >
                   Read More →
@@ -392,6 +395,9 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
         rel="noopener noreferrer"
         title={`Visit live site for ${project.title}`}
         aria-label={`Open live site for ${project.title} in new tab`}
+        data-cta={`live_demo_${project.title.toLowerCase().replace(/\s+/g, '_')}`}
+        data-cta-type="external_link"
+        data-cta-location="projects"
         className={cardClasses}
       >
         {cardInnerContent}
@@ -404,6 +410,9 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
       href={internalHref}
       title={`View case study for ${project.title}`}
       aria-label={`View case study for ${project.title}`}
+      data-cta={`case_study_${project.title.toLowerCase().replace(/\s+/g, '_')}`}
+      data-cta-type="internal_link"
+      data-cta-location="projects"
       className={cardClasses}
     >
       {cardInnerContent}

@@ -47,6 +47,9 @@ export function ProjectsTabGrid({ projects }: ProjectsTabGridProps) {
       <button
         type="button"
         onClick={() => handleTabChange('personal')}
+        data-cta="tab_personal_projects"
+        data-cta-type="tab"
+        data-cta-location="projects_page"
         className={`flex-1 md:flex-initial px-3 py-2 sm:px-4 sm:py-2 rounded-lg text-xs font-mono font-bold transition-all duration-200 cursor-pointer text-center whitespace-nowrap ${
           activeTab === 'personal'
             ? 'bg-white dark:bg-zinc-800 text-[#B45309] dark:text-[#FBBF24] shadow-sm'
@@ -58,6 +61,9 @@ export function ProjectsTabGrid({ projects }: ProjectsTabGridProps) {
       <button
         type="button"
         onClick={() => handleTabChange('corporate')}
+        data-cta="tab_corporate_projects"
+        data-cta-type="tab"
+        data-cta-location="projects_page"
         className={`flex-1 md:flex-initial px-3 py-2 sm:px-4 sm:py-2 rounded-lg text-xs font-mono font-bold transition-all duration-200 cursor-pointer text-center whitespace-nowrap ${
           activeTab === 'corporate'
             ? 'bg-white dark:bg-zinc-800 text-[#B45309] dark:text-[#FBBF24] shadow-sm'

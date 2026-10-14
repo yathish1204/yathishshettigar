@@ -19,7 +19,14 @@ export function ExperienceSection({
           title="Work Experience"
           description="Proven track record in senior frontend architecture, design systems, and product engineering."
           action={
-            <Button href="/experience" variant="outline" size="md">
+            <Button
+              href="/experience"
+              variant="outline"
+              size="md"
+              data-cta="full_experience_history"
+              data-cta-type="navigation"
+              data-cta-location="experience"
+            >
               Full Experience History
             </Button>
           }

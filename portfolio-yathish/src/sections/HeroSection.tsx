@@ -103,6 +103,9 @@ export function HeroSection({ profile }: { profile: Profile }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={item.name}
+                    data-cta={`hero_social_${item.name.toLowerCase()}`}
+                    data-cta-type="social"
+                    data-cta-location="hero"
                     className="p-2.5 rounded-full bg-white/80 dark:bg-zinc-900/80 border border-zinc-200/90 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-[#B45309] dark:hover:text-[#FBBF24] hover:border-[#B45309] dark:hover:border-[#FBBF24] transition-all hover:scale-110 shadow-sm backdrop-blur-sm flex items-center justify-center cursor-pointer"
                   >
                     {item.icon}

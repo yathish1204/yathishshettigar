@@ -17,6 +17,9 @@ export function CertificationCard({ certification }: CertificationCardProps) {
       href={targetUrl}
       target="_blank"
       rel="noopener noreferrer"
+      data-cta={`credential_${certification.name.toLowerCase().replace(/\s+/g, '_')}`}
+      data-cta-type="external_link"
+      data-cta-location="certifications"
       className="group relative flex flex-col rounded-2xl overflow-hidden bg-white dark:bg-zinc-900 text-white border border-zinc-200/90 dark:border-zinc-800/90 hover:border-[#B45309]/50 dark:hover:border-[#FBBF24]/50 hover:shadow-2xl hover:shadow-[#B45309]/10 dark:hover:shadow-[#FBBF24]/10 transition-all duration-300 cursor-pointer block"
     >
       {/* Top Thumbnail Section (Slightly Reduced Height Aspect Ratio) */}

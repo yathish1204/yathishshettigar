@@ -36,8 +36,20 @@ export const trackEvent = ({
   value,
   ...params
 }: GTagEvent) => {
-  if (typeof window !== 'undefined' && window.gtag) {
-    window.gtag('event', action, {
+  if (typeof window !== 'undefined') {
+    if (window.gtag) {
+      window.gtag('event', action, {
+        event_category: category,
+        event_label: label,
+        value: value,
+        ...params,
+      });
+    }
+
+    // Also push to GTM dataLayer for universal tag management
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: action,
       event_category: category,
       event_label: label,
       value: value,
@@ -45,3 +57,4 @@ export const trackEvent = ({
     });
   }
 };
+

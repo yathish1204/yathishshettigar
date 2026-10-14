@@ -7,6 +7,7 @@ import { contactSchema } from "@/lib/validations/contact";
 import { ContactInput } from "@/types";
 import { Button } from "@/components/Button";
 import { trackEvent } from "@/lib/gtag";
+import { trackFormSubmit } from "@/lib/gtm";
 import { ReCAPTCHA, ReCAPTCHARef } from "@/components/ReCAPTCHA";
 
 export function ContactForm() {
@@ -56,11 +57,16 @@ export function ContactForm() {
 
     setStatus({ submitting: true });
 
-    // Track contact form submission action in Google Analytics
+    // Track contact form submission action in Google Analytics & GTM
     trackEvent({
       action: "submit_contact_form",
       category: "Contact",
       label: data.subject,
+    });
+    trackFormSubmit({
+      formId: "contact-form",
+      formName: "Contact Inquiry Form",
+      subject: data.subject,
     });
 
     // Construct mailto: direct scheme to open Gmail app on mobile devices as fallback
@@ -308,6 +314,9 @@ export function ContactForm() {
         type="submit"
         disabled={status.submitting}
         size="md"
+        data-cta="send_message"
+        data-cta-type="submit"
+        data-cta-location="contact_form"
         className="w-full sm:w-auto mt-2"
       >
         {status.submitting ? "Sending Message..." : "Send Message"}

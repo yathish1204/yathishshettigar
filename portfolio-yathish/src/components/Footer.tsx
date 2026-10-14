@@ -33,6 +33,9 @@ export function Footer({ profile }: { profile: Profile }) {
                 <li key={link.href}>
                   <Link
                     href={link.href}
+                    data-cta={`footer_nav_${link.name.toLowerCase()}`}
+                    data-cta-type="navigation"
+                    data-cta-location="footer"
                     className="hover:text-[#B45309] dark:hover:text-[#FBBF24] transition-colors"
                   >
                     {link.name}
@@ -61,6 +64,9 @@ export function Footer({ profile }: { profile: Profile }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={item.name}
+                    data-cta={`footer_social_${item.name.toLowerCase()}`}
+                    data-cta-type="social"
+                    data-cta-location="footer"
                     className="w-10 h-10 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200/90 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 flex items-center justify-center hover:text-[#B45309] dark:hover:text-[#FBBF24] hover:border-[#B45309] dark:hover:border-[#FBBF24] transition-all shadow-sm hover:scale-110 cursor-pointer"
                   >
                     {item.icon}
@@ -95,6 +101,9 @@ export function Footer({ profile }: { profile: Profile }) {
             </span>
             <Link
               href="/admin"
+              data-cta="footer_admin_link"
+              data-cta-type="navigation"
+              data-cta-location="footer"
               className="text-zinc-400 dark:text-zinc-600 hover:text-[#B45309] dark:hover:text-[#FBBF24] transition-colors font-mono text-[11px] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#B45309] dark:focus-visible:ring-[#FBBF24] rounded px-1"
               aria-label="Admin Portal link"
             >

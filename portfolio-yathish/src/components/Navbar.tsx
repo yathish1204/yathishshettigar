@@ -119,6 +119,9 @@ export function Navbar() {
           href="/#hero"
           onClick={(e) => handleNavClick(e, '/#hero', 'hero')}
           aria-label="Yathish Shettigar — Home"
+          data-cta="brand_logo"
+          data-cta-type="navigation"
+          data-cta-location="navbar"
           className="group flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B45309] dark:focus-visible:ring-[#FBBF24] rounded-md"
         >
           {/* YS Accent Div Logo with black text on bottom right edge */}
@@ -149,6 +152,9 @@ export function Navbar() {
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href, link.sectionId)}
                   aria-current={active ? 'page' : undefined}
+                  data-cta={`nav_${link.name.toLowerCase()}`}
+                  data-cta-type="navigation"
+                  data-cta-location="navbar"
                   className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B45309] dark:focus-visible:ring-[#FBBF24] border ${
                     active
                       ? 'text-[#B45309] dark:text-[#FBBF24] bg-[#B45309]/10 dark:bg-[#FBBF24]/10 border-[#B45309]/30 dark:border-[#FBBF24]/30'
@@ -168,6 +174,9 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            data-cta="mobile_menu_toggle"
+            data-cta-type="menu_toggle"
+            data-cta-location="navbar"
             className="md:hidden p-2 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B45309] dark:focus-visible:ring-[#FBBF24] cursor-pointer"
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav"
@@ -214,6 +223,9 @@ export function Navbar() {
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href, link.sectionId)}
                   aria-current={active ? 'page' : undefined}
+                  data-cta={`mobile_nav_${link.name.toLowerCase()}`}
+                  data-cta-type="navigation"
+                  data-cta-location="mobile_nav"
                   className={`block px-4 py-2.5 rounded-lg text-base font-semibold transition-colors cursor-pointer border ${
                     active
                       ? 'text-[#B45309] dark:text-[#FBBF24] bg-[#B45309]/10 dark:bg-[#FBBF24]/10 border-[#B45309]/30 dark:border-[#FBBF24]/30'

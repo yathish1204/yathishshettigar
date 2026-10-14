@@ -32,7 +32,14 @@ export function AboutSection({
               {profile?.shortBio || ABOUT_SECTION_DATA.bioText}
             </p>
             <div className="pt-2 flex flex-wrap gap-4">
-              <Button href="/about" variant="outline" size="md">
+              <Button
+                href="/about"
+                variant="outline"
+                size="md"
+                data-cta="read_full_biography"
+                data-cta-type="navigation"
+                data-cta-location="about"
+              >
                 Read Full Biography
               </Button>
             </div>

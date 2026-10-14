@@ -21,7 +21,14 @@ export function SelectedWorkSection({ projects }: { projects: Project[] }) {
           title="Featured Work"
           description="Real-world case studies demonstrating UX engineering capability, architecture, and measurable outcomes."
           action={
-            <Button href="/projects" variant="outline" size="md">
+            <Button
+              href="/projects"
+              variant="outline"
+              size="md"
+              data-cta="view_all_projects"
+              data-cta-type="navigation"
+              data-cta-location="projects"
+            >
               View All Projects ({(projects || []).length})
             </Button>
           }

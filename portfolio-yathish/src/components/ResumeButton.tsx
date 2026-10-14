@@ -2,9 +2,17 @@
 
 import React from 'react';
 import { Button } from '@/components/Button';
+import { trackCTAClick } from '@/lib/gtm';
 
 export function ResumeButton() {
   const handleViewResume = () => {
+    trackCTAClick({
+      ctaText: 'View Resume',
+      ctaType: 'download',
+      ctaLocation: 'hero',
+      ctaUrl: '/api/resume?download=true',
+    });
+
     const link = document.createElement('a');
     link.href = '/api/resume?download=true';
     link.download = 'Yathish_Shettigar_Resume.pdf';
@@ -20,6 +28,9 @@ export function ResumeButton() {
       href="/api/resume"
       external
       onClick={handleViewResume}
+      data-cta="view_resume"
+      data-cta-type="download"
+      data-cta-location="hero"
       className="relative overflow-hidden group cursor-pointer"
     >
       {/* Shiny Light Beam */}

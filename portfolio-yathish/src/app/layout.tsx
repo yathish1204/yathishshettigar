@@ -35,6 +35,8 @@ export async function generateMetadata(): Promise<Metadata> {
       "UI/UX Engineering Portfolio",
       "Full Stack Developer",
       "Customer Obsession",
+      "Ui/ Ux Designer",
+      "Freelancer",
     ],
     authors: [{ name: "Yathish Shettigar", url: baseUrl }],
     creator: "Yathish Shettigar",

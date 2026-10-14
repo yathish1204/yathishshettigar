@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Experience } from '@/types';
 import { ExperienceItem } from '@/components/ExperienceItem';
 

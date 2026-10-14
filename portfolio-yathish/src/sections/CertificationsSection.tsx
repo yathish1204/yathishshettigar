@@ -17,7 +17,14 @@ export function CertificationsSection({ certifications }: { certifications: Cert
           description="Formal industry certifications and technical accreditations."
           action={
             <div className="flex items-center gap-3">
-              <Button href="/certifications" variant="outline" size="md">
+              <Button
+                href="/certifications"
+                variant="outline"
+                size="md"
+                data-cta="view_all_certifications"
+                data-cta-type="navigation"
+                data-cta-location="certifications"
+              >
                 View All Certifications ({(certifications || []).length})
               </Button>
             </div>
