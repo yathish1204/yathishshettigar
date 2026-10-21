@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Project } from '@/types';
 import { formatMonthYear } from '@/utils/format';
+import { trackCTAClick } from '@/lib/gtm';
 
 export interface ProjectCardProps {
   project: Project;
@@ -48,9 +49,41 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
       Boolean(project.responsibilities && project.responsibilities.length > 0) ||
       Boolean(project.challenge || project.solution || project.outcome);
 
+    const corporateCtaId = `corporate_${project.title.toLowerCase().replace(/[^a-z0-9]+/g, '_')}`;
+    const corporateUrl = `/projects?tab=corporate#${project.slug || project._id}`;
+
+    const handleCorporateModalOpen = () => {
+      trackCTAClick({
+        ctaText: project.title,
+        ctaType: 'modal',
+        ctaLocation: 'projects',
+        ctaUrl: corporateUrl,
+        ctaId: corporateCtaId,
+        projectType: 'corporate',
+        role: project.role,
+        client: project.client,
+      });
+      setIsModalOpen(true);
+    };
+
     return (
       <>
-        <div className="flex flex-col justify-between p-6 rounded-2xl bg-zinc-100 dark:bg-zinc-900/90 border border-zinc-200/90 dark:border-zinc-800/80 shadow-md h-full space-y-4 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all">
+        <div
+          onClick={handleCorporateModalOpen}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              handleCorporateModalOpen();
+            }
+          }}
+          data-cta={corporateCtaId}
+          data-cta-manual="true"
+          data-cta-type="modal"
+          data-cta-location="projects"
+          className="flex flex-col justify-between p-6 rounded-2xl bg-zinc-100 dark:bg-zinc-900/90 border border-zinc-200/90 dark:border-zinc-800/80 shadow-md h-full space-y-4 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all cursor-pointer"
+        >
           <div className="space-y-3">
             {/* Header row: Title + Year */}
             <div className="flex items-start justify-between gap-3">
@@ -82,10 +115,14 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
               {hasLongSummary && (
                 <button
                   type="button"
-                  onClick={() => setIsModalOpen(true)}
-                  data-cta={`read_more_${project.title.toLowerCase().replace(/\s+/g, '_')}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleCorporateModalOpen();
+                  }}
+                  data-cta={`read_more_${project.title.toLowerCase().replace(/[^a-z0-9]+/g, '_')}`}
+                  data-cta-manual="true"
                   data-cta-type="modal"
-                  data-cta-location="project_card"
+                  data-cta-location="projects"
                   className="inline-flex items-center text-xs font-mono font-bold text-[#B45309] dark:text-[#FBBF24] hover:underline cursor-pointer ml-1.5 shrink-0 transition-colors align-baseline whitespace-nowrap"
                 >
                   Read More →
@@ -387,15 +424,42 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
     </>
   );
 
+  const liveDemoCtaId = `live_demo_${project.title.toLowerCase().replace(/[^a-z0-9]+/g, '_')}`;
+  const caseStudyCtaId = `case_study_${project.title.toLowerCase().replace(/[^a-z0-9]+/g, '_')}`;
+
+  const handleLiveDemoClick = () => {
+    trackCTAClick({
+      ctaText: project.title,
+      ctaType: 'external_link',
+      ctaLocation: 'projects',
+      ctaUrl: project.liveUrl,
+      ctaId: liveDemoCtaId,
+      projectType: 'personal',
+    });
+  };
+
+  const handleCaseStudyClick = () => {
+    trackCTAClick({
+      ctaText: project.title,
+      ctaType: 'internal_link',
+      ctaLocation: 'projects',
+      ctaUrl: internalHref,
+      ctaId: caseStudyCtaId,
+      projectType: 'personal',
+    });
+  };
+
   if (hasLiveUrl) {
     return (
       <a
         href={project.liveUrl}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={handleLiveDemoClick}
         title={`Visit live site for ${project.title}`}
         aria-label={`Open live site for ${project.title} in new tab`}
-        data-cta={`live_demo_${project.title.toLowerCase().replace(/\s+/g, '_')}`}
+        data-cta={liveDemoCtaId}
+        data-cta-manual="true"
         data-cta-type="external_link"
         data-cta-location="projects"
         className={cardClasses}
@@ -408,9 +472,11 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
   return (
     <Link
       href={internalHref}
+      onClick={handleCaseStudyClick}
       title={`View case study for ${project.title}`}
       aria-label={`View case study for ${project.title}`}
-      data-cta={`case_study_${project.title.toLowerCase().replace(/\s+/g, '_')}`}
+      data-cta={caseStudyCtaId}
+      data-cta-manual="true"
       data-cta-type="internal_link"
       data-cta-location="projects"
       className={cardClasses}

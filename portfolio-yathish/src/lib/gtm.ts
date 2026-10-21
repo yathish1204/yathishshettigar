@@ -25,8 +25,11 @@ export interface TrackCTAOptions {
   [key: string]: any;
 }
 
+let lastClickTime = 0;
+let lastClickSignature = '';
+
 /**
- * Pushes a structured CTA click event to GTM dataLayer
+ * Pushes a structured CTA click event to GTM dataLayer and Google Analytics (gtag)
  */
 export const trackCTAClick = ({
   ctaText,
@@ -36,6 +39,16 @@ export const trackCTAClick = ({
   ctaId,
   ...extra
 }: TrackCTAOptions) => {
+  const now = Date.now();
+  const signature = `${ctaText}|${ctaType}|${ctaLocation}|${ctaUrl || ''}|${ctaId || ''}`;
+  if (now - lastClickTime < 200 && signature === lastClickSignature) {
+    // Prevent duplicate event firing from multiple rapid listeners
+    return;
+  }
+  lastClickTime = now;
+  lastClickSignature = signature;
+
+  // 1. Push to Google Tag Manager dataLayer
   sendGTMEvent({
     event: 'cta_click',
     cta_text: ctaText,
@@ -46,6 +59,20 @@ export const trackCTAClick = ({
     timestamp: new Date().toISOString(),
     ...extra,
   });
+
+  // 2. Also send to Google Analytics (GA4) via gtag if available
+  if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+    window.gtag('event', 'cta_click', {
+      event_category: ctaLocation || 'CTA',
+      event_label: ctaText,
+      cta_text: ctaText,
+      cta_type: ctaType,
+      cta_location: ctaLocation,
+      cta_url: ctaUrl,
+      cta_id: ctaId,
+      ...extra,
+    });
+  }
 };
 
 /**

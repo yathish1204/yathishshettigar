@@ -28,6 +28,7 @@ function GTMClickTracker() {
       );
 
       if (!target) return;
+      if (target.closest('[data-cta-manual="true"]')) return;
 
       // Extract CTA Text
       const explicitCta =

@@ -8,6 +8,7 @@ import { getPersonJsonLd, getWebSiteJsonLd } from "@/utils/jsonLd";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
+import { GoogleTagManager } from "@/components/GoogleTagManager";
 
 export async function generateMetadata(): Promise<Metadata> {
   const profile = await getProfile();
@@ -131,6 +132,7 @@ export default async function RootLayout({
         <SpeedInsights />
         <Analytics />
         <GoogleAnalytics />
+        <GoogleTagManager />
       </body>
     </html>
   );

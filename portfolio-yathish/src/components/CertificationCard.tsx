@@ -1,7 +1,10 @@
-import React from 'react';
-import Image from 'next/image';
-import { Certification } from '@/types';
-import { formatMonthYear } from '@/utils/format';
+"use client";
+
+import React from "react";
+import Image from "next/image";
+import { Certification } from "@/types";
+import { formatMonthYear } from "@/utils/format";
+import { trackCTAClick } from "@/lib/gtm";
 
 export interface CertificationCardProps {
   certification: Certification;
@@ -10,14 +13,28 @@ export interface CertificationCardProps {
 export function CertificationCard({ certification }: CertificationCardProps) {
   const imgSrc = certification.thumbnail || certification.certificateImage;
   const displayDate = formatMonthYear(certification.issueDate);
-  const targetUrl = certification.credentialUrl || '#';
+  const targetUrl = certification.credentialUrl || "#";
+  const ctaId = `credential_${certification.name.toLowerCase().replace(/[^a-z0-9]+/g, "_")}`;
+
+  const handleCertificationClick = () => {
+    trackCTAClick({
+      ctaText: certification.name,
+      ctaType: "external_link",
+      ctaLocation: "certifications",
+      ctaUrl: targetUrl,
+      ctaId,
+      issuer: certification.issuer,
+    });
+  };
 
   return (
     <a
       href={targetUrl}
       target="_blank"
       rel="noopener noreferrer"
-      data-cta={`credential_${certification.name.toLowerCase().replace(/\s+/g, '_')}`}
+      onClick={handleCertificationClick}
+      data-cta={ctaId}
+      data-cta-manual="true"
       data-cta-type="external_link"
       data-cta-location="certifications"
       className="group relative flex flex-col rounded-2xl overflow-hidden bg-white dark:bg-zinc-900 text-white border border-zinc-200/90 dark:border-zinc-800/90 hover:border-[#B45309]/50 dark:hover:border-[#FBBF24]/50 hover:shadow-2xl hover:shadow-[#B45309]/10 dark:hover:shadow-[#FBBF24]/10 transition-all duration-300 cursor-pointer block"
@@ -81,7 +98,11 @@ export function CertificationCard({ certification }: CertificationCardProps) {
             strokeWidth="2.5"
             aria-hidden="true"
           >
-            <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"
+            />
           </svg>
         </div>
 
