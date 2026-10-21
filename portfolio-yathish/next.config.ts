@@ -2,18 +2,53 @@ import type { NextConfig } from "next";
 
 const cspHeader = `
   default-src 'self';
-  script-src 'self' 'unsafe-eval' 'unsafe-inline' https://va.vercel-scripts.com https://vitals.vercel-insights.com;
-  style-src 'self' 'unsafe-inline';
-  img-src 'self' blob: data: https://res.cloudinary.com https://images.unsplash.com https://raw.githubusercontent.com https://avatars.githubusercontent.com https:;
-  media-src 'self' blob: data: https://res.cloudinary.com https:;
-  font-src 'self' data:;
-  connect-src 'self' https://res.cloudinary.com https://vitals.vercel-insights.com https://va.vercel-scripts.com;
+
+  script-src 'self' 'unsafe-eval' 'unsafe-inline'
+    https://va.vercel-scripts.com
+    https://vitals.vercel-insights.com
+    https://www.googletagmanager.com
+    https://tagmanager.google.com
+    https://www.google.com/recaptcha/
+    https://www.gstatic.com/recaptcha/;
+
+  style-src 'self' 'unsafe-inline'
+    https://www.googletagmanager.com
+    https://tagmanager.google.com
+    https://fonts.googleapis.com;
+
+  img-src 'self' blob: data:
+    https://res.cloudinary.com
+    https://images.unsplash.com
+    https://raw.githubusercontent.com
+    https://avatars.githubusercontent.com
+    https:;
+
+  media-src 'self' blob: data:
+    https://res.cloudinary.com
+    https:;
+
+  font-src 'self' data:
+    https://fonts.gstatic.com;
+
+  connect-src 'self'
+    https://res.cloudinary.com
+    https://vitals.vercel-insights.com
+    https://va.vercel-scripts.com
+    https://www.googletagmanager.com
+    https://*.google-analytics.com
+    https://*.google.com;
+
+  frame-src 'self'
+    https://www.googletagmanager.com
+    https://www.google.com/recaptcha/
+    https://recaptcha.google.com/recaptcha/;
+
   frame-ancestors 'self';
   form-action 'self';
   base-uri 'self';
   object-src 'none';
   upgrade-insecure-requests;
-`.replace(/\s{2,}/g, ' ').trim();
+`.replace(/\s+/g, " ").trim();
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
