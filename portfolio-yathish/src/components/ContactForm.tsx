@@ -48,7 +48,9 @@ export function ContactForm() {
   const onSubmit = async (data: ContactInput) => {
     setRecaptchaError(null);
 
-    if (!recaptchaToken && !data.botcheck) {
+    const currentToken = recaptchaToken || recaptchaRef.current?.getValue() || null;
+
+    if (!currentToken) {
       setRecaptchaError(
         "Please tick the 'I am not a robot' checkbox above to send your message.",
       );
@@ -81,7 +83,7 @@ export function ContactForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...data,
-          recaptchaToken: recaptchaToken || undefined,
+          recaptchaToken: currentToken,
         }),
       });
 
@@ -126,17 +128,6 @@ export function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
-      {/* Web3Forms Honeypot Botcheck (Hidden from humans for bot protection) */}
-      <input
-        type="checkbox"
-        id="botcheck"
-        className="hidden"
-        style={{ display: "none" }}
-        tabIndex={-1}
-        autoComplete="off"
-        {...register("botcheck")}
-      />
-
       {/* Name Input */}
       <div>
         <label
@@ -278,8 +269,7 @@ export function ContactForm() {
         <ReCAPTCHA
           ref={recaptchaRef}
           siteKey={
-            process.env.NEXT_PUBLIC_RE_CAPTCHA_SITE_KEY ||
-            "6Lf-ZMQtAAAAALIknd7ziGRvPHmUtEUp6Ju9H3Nv"
+            process.env.NEXT_PUBLIC_RE_CAPTCHA_SITE_KEY
           }
           onChange={(token) => {
             setRecaptchaToken(token);

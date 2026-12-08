@@ -10,7 +10,7 @@ export const DEFAULT_PROFILE: Profile = {
   shortBio:
     'UX Engineer combining product design, frontend architecture, React, Next.js, and interaction design to build enterprise-grade web applications.',
   longBio:
-    `I am a UX Engineer with 3 years of experience working at the intersection of design and frontend development. I specialize in turning user needs and design concepts into accessible, responsive, and high-performing web experiences using React, Next.js, and modern frontend technologies. For me, engineering is not just about making interfaces function correctly, but about ensuring they feel intuitive, smooth, and meaningful for the people using them.
+    `I am a UX Engineer with 3+ years of experience working at the intersection of design and frontend development. I specialize in turning user needs and design concepts into accessible, responsive, and high-performing web experiences using React, Next.js, and modern frontend technologies. For me, engineering is not just about making interfaces function correctly, but about ensuring they feel intuitive, smooth, and meaningful for the people using them.
     
     My process always begins with understanding the user. Before jumping into components, layouts, or code, I focus on what the user is trying to achieve and where they might face friction. This mindset helps me design and build experiences that are simple, clear, and thoughtful. I pay close attention to details like hierarchy, feedback, interaction flow, and accessibility, because I believe these small elements collectively shape how natural and effortless a product feels.
 

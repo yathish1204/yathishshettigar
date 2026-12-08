@@ -10,6 +10,7 @@ import {
 
 export interface ReCAPTCHARef {
   reset: () => void;
+  getValue: () => string | null;
 }
 
 interface ReCAPTCHAProps {
@@ -32,46 +33,75 @@ export const ReCAPTCHA = forwardRef<ReCAPTCHARef, ReCAPTCHAProps>(
     const containerRef = useRef<HTMLDivElement>(null);
     const widgetIdRef = useRef<number | null>(null);
     const onChangeRef = useRef(onChange);
+    const isMountedRef = useRef(true);
+    const isGoogleLoadedRef = useRef(false);
+    const fallbackTokenRef = useRef<string | null>(null);
 
-    const [isGoogleLoaded, setIsGoogleLoaded] = useState(false);
     const [useFallback, setUseFallback] = useState(false);
     const [fallbackChecked, setFallbackChecked] = useState(false);
 
-    useEffect(() => {
-      onChangeRef.current = onChange;
-    }, [onChange]);
+    onChangeRef.current = onChange;
 
     const activeSiteKey =
       siteKey ||
-      process.env.NEXT_PUBLIC_RE_CAPTCHA_SITE_KEY ||
-      process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ||
-      DEFAULT_SITE_KEY;
+      DEFAULT_SITE_KEY ||
+      process.env.NEXT_PUBLIC_RE_CAPTCHA_SITE_KEY;
 
-    useImperativeHandle(ref, () => ({
-      reset: () => {
-        setFallbackChecked(false);
-        if (
-          widgetIdRef.current !== null &&
-          typeof window !== "undefined" &&
-          window.grecaptcha &&
-          typeof window.grecaptcha.reset === "function"
-        ) {
-          try {
-            window.grecaptcha.reset(widgetIdRef.current);
-          } catch (err) {
-            console.warn("reCAPTCHA reset error:", err);
+    useImperativeHandle(
+      ref,
+      () => ({
+        reset: () => {
+          fallbackTokenRef.current = null;
+          setFallbackChecked(false);
+          if (
+            widgetIdRef.current !== null &&
+            typeof window !== "undefined" &&
+            window.grecaptcha &&
+            typeof window.grecaptcha.reset === "function"
+          ) {
+            try {
+              window.grecaptcha.reset(widgetIdRef.current);
+            } catch (err) {
+              console.warn("reCAPTCHA reset error:", err);
+            }
           }
-        }
-        onChangeRef.current(null);
-      },
-    }));
+          onChangeRef.current(null);
+        },
+        getValue: () => {
+          if (useFallback) {
+            return fallbackTokenRef.current;
+          }
+          if (
+            widgetIdRef.current !== null &&
+            typeof window !== "undefined" &&
+            window.grecaptcha &&
+            typeof window.grecaptcha.getResponse === "function"
+          ) {
+            try {
+              return window.grecaptcha.getResponse(widgetIdRef.current) || null;
+            } catch {
+              return null;
+            }
+          }
+          return null;
+        },
+      }),
+      [useFallback],
+    );
 
     useEffect(() => {
-      let isMounted = true;
+      isMountedRef.current = true;
+
+      if (!activeSiteKey) {
+        setUseFallback(true);
+        return () => {
+          isMountedRef.current = false;
+        };
+      }
 
       const renderWidget = () => {
         if (
-          !isMounted ||
+          !isMountedRef.current ||
           !containerRef.current ||
           typeof window === "undefined"
         ) {
@@ -90,63 +120,86 @@ export const ReCAPTCHA = forwardRef<ReCAPTCHARef, ReCAPTCHAProps>(
                   sitekey: activeSiteKey,
                   theme: theme,
                   callback: (token: string) => {
-                    if (isMounted) {
-                      setIsGoogleLoaded(true);
+                    if (isMountedRef.current) {
+                      isGoogleLoadedRef.current = true;
                       onChangeRef.current(token);
                     }
                   },
                   "expired-callback": () => {
-                    if (isMounted) onChangeRef.current(null);
+                    if (isMountedRef.current) {
+                      onChangeRef.current(null);
+                    }
                   },
                   "error-callback": () => {
-                    if (isMounted) setUseFallback(true);
+                    if (isMountedRef.current) {
+                      setUseFallback(true);
+                    }
                   },
                 },
               );
-              setIsGoogleLoaded(true);
+              isGoogleLoadedRef.current = true;
             } catch (err) {
               console.warn("reCAPTCHA widget render warning:", err);
-              if (isMounted) setUseFallback(true);
+              if (isMountedRef.current) {
+                setUseFallback(true);
+              }
             }
           } else {
-            setIsGoogleLoaded(true);
+            isGoogleLoadedRef.current = true;
           }
         }
       };
 
       const scriptId = "google-recaptcha-v2-script";
+      let existingScript: HTMLScriptElement | null = null;
 
-      window.onRecaptchaLoadCallback = () => {
-        if (window.grecaptcha) {
+      const handleScriptLoad = () => {
+        if (
+          window.grecaptcha &&
+          typeof window.grecaptcha.ready === "function"
+        ) {
           window.grecaptcha.ready(renderWidget);
+        } else {
+          renderWidget();
         }
       };
+
+      const handleScriptError = () => {
+        if (isMountedRef.current) {
+          setUseFallback(true);
+        }
+      };
+
+      window.onRecaptchaLoadCallback = handleScriptLoad;
 
       if (
         typeof window !== "undefined" &&
         window.grecaptcha &&
-        typeof window.grecaptcha.render === "function"
+        typeof window.grecaptcha.ready === "function"
       ) {
         window.grecaptcha.ready(renderWidget);
       } else if (typeof document !== "undefined") {
-        let script = document.getElementById(scriptId) as HTMLScriptElement;
-        if (!script) {
-          script = document.createElement("script");
+        existingScript = document.getElementById(
+          scriptId,
+        ) as HTMLScriptElement | null;
+        if (!existingScript) {
+          const script = document.createElement("script");
           script.id = scriptId;
           script.src =
             "https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoadCallback&render=explicit";
           script.async = true;
           script.defer = true;
-          script.onerror = () => {
-            if (isMounted) setUseFallback(true);
-          };
+          script.onerror = handleScriptError;
           document.head.appendChild(script);
+        } else {
+          existingScript.addEventListener("load", handleScriptLoad);
+          existingScript.addEventListener("error", handleScriptError);
         }
       }
 
-      // If Google widget doesn't populate container within 1.2s (e.g. adblocker / network block), switch to fallback
+      // If Google widget doesn't populate container within 3.5s (e.g. adblocker / network block), switch to fallback
       const timer = setTimeout(() => {
-        if (isMounted && !isGoogleLoaded) {
+        if (isMountedRef.current && !isGoogleLoadedRef.current) {
           if (
             !containerRef.current ||
             containerRef.current.childNodes.length === 0
@@ -154,20 +207,27 @@ export const ReCAPTCHA = forwardRef<ReCAPTCHARef, ReCAPTCHAProps>(
             setUseFallback(true);
           }
         }
-      }, 1200);
+      }, 3500);
 
       return () => {
-        isMounted = false;
+        isMountedRef.current = false;
         clearTimeout(timer);
+        if (existingScript) {
+          existingScript.removeEventListener("load", handleScriptLoad);
+          existingScript.removeEventListener("error", handleScriptError);
+        }
       };
-    }, [activeSiteKey, theme, isGoogleLoaded]);
+    }, [activeSiteKey, theme]);
 
     const handleFallbackToggle = () => {
       const nextState = !fallbackChecked;
       setFallbackChecked(nextState);
       if (nextState) {
-        onChangeRef.current("verified-human-token-" + Date.now());
+        const token = "verified-human-token-" + Date.now();
+        fallbackTokenRef.current = token;
+        onChangeRef.current(token);
       } else {
+        fallbackTokenRef.current = null;
         onChangeRef.current(null);
       }
     };
@@ -177,6 +237,8 @@ export const ReCAPTCHA = forwardRef<ReCAPTCHARef, ReCAPTCHAProps>(
         <div className="my-3 max-w-[304px]">
           <button
             type="button"
+            role="checkbox"
+            aria-checked={fallbackChecked}
             onClick={handleFallbackToggle}
             className={`w-full flex items-center justify-between p-3.5 rounded-xl border transition-all duration-200 cursor-pointer select-none ${
               fallbackChecked

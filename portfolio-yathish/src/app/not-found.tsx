@@ -6,7 +6,7 @@ export default function NotFound() {
       <span className="text-xs font-mono font-bold text-gradient-accent uppercase tracking-widest mb-2">
         Error 404
       </span>
-      <h1 className="text-4xl sm:text-5xl font-extrabold text-zinc-100 mb-4 tracking-tight">
+      <h1 className="text-4xl sm:text-5xl font-semibold text-zinc-100 mb-4 tracking-tight">
         Page Not Found
       </h1>
       <p className="text-zinc-400 max-w-md mb-8 leading-relaxed">

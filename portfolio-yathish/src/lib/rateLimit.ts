@@ -6,8 +6,8 @@ const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
  */
 export function checkRateLimit(
   key: string,
-  limit: number = 5,
-  windowMs: number = 10 * 60 * 1000
+  limit: number = 3,
+  windowMs: number = 5 * 24 * 60 * 60 * 1000
 ): { allowed: boolean; remaining: number } {
   const now = Date.now();
   const entry = rateLimitMap.get(key);
