@@ -1,7 +1,7 @@
-import type { Study } from '@/lib/ux-study';
-export const accent = 'font-semibold text-amber-800 dark:text-amber-400';
+import type { Study } from "@/lib/ux-study";
+export const accent = "font-semibold text-amber-800 dark:text-amber-400";
 export const panel =
-  'rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900';
+  "rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900";
 function Fleet({ compact = false }) {
   return (
     <figure className="bg-gradient-to-br from-indigo-300 via-blue-200 to-indigo-500 p-3 sm:p-6 rounded-xl text-slate-900">
@@ -17,7 +17,7 @@ function Fleet({ compact = false }) {
               3 items to review
             </span>
           </div>
-          {['Van 07', 'Van 12', 'Van 13'].map((van, i) => (
+          {["Van 07", "Van 12", "Van 13"].map((van, i) => (
             <div
               key={van}
               className="mt-3 border-t border-slate-200 pt-3 text-sm grid gap-2 sm:grid-cols-[1fr_2fr_1fr]"
@@ -26,14 +26,14 @@ function Fleet({ compact = false }) {
               <span>
                 {
                   [
-                    'Local delivery → Long haul',
-                    'On file → Missing',
-                    'Absent → On file',
+                    "Local delivery → Long haul",
+                    "On file → Missing",
+                    "Absent → On file",
                   ][i]
                 }
               </span>
               <span className="text-indigo-800 font-medium">
-                {['Use changed', 'Verify removal', 'New vehicle'][i]}
+                {["Use changed", "Verify removal", "New vehicle"][i]}
               </span>
             </div>
           ))}
@@ -51,32 +51,18 @@ export function Cover({
   item,
   compact = false,
 }: {
-  item: Pick<Study, 'slug' | 'cover'>;
+  item: Pick<Study, "slug" | "cover">;
   compact?: boolean;
 }) {
-  if (item.cover.image) {
-    const image = (
+  if (item.cover.image)
+    return (
       <img
         src={item.cover.image}
         alt={item.cover.alt}
         className="rounded-xl w-full h-auto"
       />
     );
-    return compact || !item.cover.image.startsWith('/ux-studies/') ? (
-      image
-    ) : (
-      <a
-        className="block cursor-zoom-in"
-        href={item.cover.image}
-        target="_blank"
-        rel="noreferrer"
-        aria-label={'Open full image: ' + item.cover.alt}
-      >
-        {image}
-      </a>
-    );
-  }
-  if (item.slug === 'policy-evaluator') return <Fleet compact={compact} />;
+  if (item.slug === "policy-evaluator") return <Fleet compact={compact} />;
   return null;
 }
 export function Story({ item }: { item: Study }) {
@@ -98,8 +84,8 @@ export function Story({ item }: { item: Study }) {
           className="mx-auto max-w-3xl mt-12 border-t border-zinc-200 dark:border-zinc-800 pt-8"
           key={i}
         >
-          <span className={accent + ' font-mono text-sm'}>
-            {String(i + 1).padStart(2, '0')}
+          <span className={accent + " font-mono text-sm"}>
+            {String(i + 1).padStart(2, "0")}
           </span>
           <h2 className="mt-2 mb-5 text-2xl sm:text-3xl font-bold tracking-tight">
             {heading}
@@ -112,13 +98,13 @@ export function Story({ item }: { item: Study }) {
               {[before, after].map(
                 (value, index) =>
                   value && (
-                    <div className={panel + ' p-5'} key={index}>
+                    <div className={panel + " p-5"} key={index}>
                       <dt
                         className={
-                          index ? accent : 'text-zinc-500 dark:text-zinc-400'
+                          index ? accent : "text-zinc-500 dark:text-zinc-400"
                         }
                       >
-                        {index ? 'After' : 'Before'}
+                        {index ? "After" : "Before"}
                       </dt>
                       <dd className="mt-2 font-semibold">{value}</dd>
                     </div>
@@ -126,30 +112,14 @@ export function Story({ item }: { item: Study }) {
               )}
             </dl>
           )}
-          {visual.image &&
-            (visual.image.startsWith('/ux-studies/') ? (
-              <a
-                className="block cursor-zoom-in"
-                href={visual.image}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={'Open full image: ' + visual.alt}
-              >
-                <img
-                  className="mt-6 rounded-xl w-full"
-                  loading="lazy"
-                  src={visual.image}
-                  alt={visual.alt}
-                />
-              </a>
-            ) : (
-              <img
-                className="mt-6 rounded-xl w-full"
-                loading="lazy"
-                src={visual.image}
-                alt={visual.alt}
-              />
-            ))}
+          {visual.image && (
+            <img
+              className="mt-6 rounded-xl w-full"
+              loading="lazy"
+              src={visual.image}
+              alt={visual.alt}
+            />
+          )}
         </section>
       ))}
     </article>

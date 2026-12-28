@@ -1,12 +1,12 @@
-import Link from 'next/link';
-import { PageHeader } from '@/components/PageHeader';
-import { catalog, cards } from '@/services/ux-studies';
-import { Cover, accent, panel } from '@/components/ux/Story';
-export const dynamic = 'force-dynamic';
+import Link from "next/link";
+import { PageHeader } from "@/components/PageHeader";
+import { catalog, cards } from "@/services/ux-studies";
+import { Cover, accent, panel } from "@/components/ux/Story";
+export const dynamic = "force-dynamic";
 export const metadata = {
-  title: 'UX case studies',
+  title: "UX case studies",
   description:
-    'How I approach product design decisions, from the first question to the details I’d test.',
+    "How I approach product design decisions, from the first question to the details I’d test.",
 };
 export default async function Portfolio({
   searchParams,
@@ -31,29 +31,25 @@ export default async function Portfolio({
         backTooltip="Back to projects"
       />
       {!list.length && <p>New case studies coming soon.</p>}
-      <div className="grid lg:grid-cols-2 gap-7">
+      <div className="grid lg:grid-cols-3 gap-7">
         {items.map(
           (item) =>
             item && (
               <Link
                 key={item.slug}
                 href={
-                  '/ux-portfolio/' +
+                  "/ux-portfolio/" +
                   item.slug +
-                  (page > 1 ? '?page=' + page : '')
+                  (page > 1 ? "?page=" + page : "")
                 }
                 className={
                   panel +
-                  ' flex flex-col p-5 gap-4 min-w-0 [overflow-wrap:anywhere] hover:border-amber-500'
+                  " flex flex-col p-5 gap-4 min-w-0 [overflow-wrap:anywhere] hover:border-amber-500"
                 }
               >
                 <Cover item={item} compact />
-                <span className="text-xs font-mono uppercase text-gradient-accent font-bold">
-                  {item.category}
-                </span>
-                <h2 className="text-2xl font-bold">{item.title}</h2>
-                <p className="line-clamp-4">{item.intro}</p>
-                <span className={accent + ' mt-auto'}>
+                <h2 className="text-2xl font-semibold">{item.title}</h2>
+                <span className={accent + " mt-auto"}>
                   Explore case study →
                 </span>
               </Link>
@@ -69,11 +65,11 @@ export default async function Portfolio({
             <Link
               key={i}
               className={
-                'px-4 py-2 rounded-lg ' +
-                (page === i + 1 ? 'bg-amber-400 text-black' : panel)
+                "px-4 py-2 rounded-lg " +
+                (page === i + 1 ? "bg-amber-400 text-black" : panel)
               }
-              aria-current={page === i + 1 ? 'page' : undefined}
-              href={'/ux-portfolio?page=' + (i + 1)}
+              aria-current={page === i + 1 ? "page" : undefined}
+              href={"/ux-portfolio?page=" + (i + 1)}
             >
               {i + 1}
             </Link>
