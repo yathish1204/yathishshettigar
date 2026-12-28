@@ -1,3 +1,4 @@
+import { builtInStudies } from '@/content/ux-studies';
 import { NextRequest } from 'next/server';
 import { getAdminSession } from '@/lib/auth';
 import { apiError, apiSuccess } from '@/lib/api-response';
@@ -26,15 +27,13 @@ async function save(request: NextRequest, create: boolean) {
   try {
     const db = await studies();
     if (create) {
-      if (id === 'policy-evaluator')
+      if (builtInStudies.has(id))
         return apiError('DUPLICATE', 'That URL is reserved.', 409);
       await db.insertOne({ _id: id, ...data });
     } else {
-      const updated = await db.replaceOne(
-        { _id: id },
-        data,
-        { upsert: id === 'policy-evaluator' },
-      );
+      const updated = await db.replaceOne({ _id: id }, data, {
+        upsert: builtInStudies.has(id),
+      });
       if (!updated.matchedCount && !updated.upsertedCount)
         return apiError('MISSING', 'Study not found.', 404);
     }

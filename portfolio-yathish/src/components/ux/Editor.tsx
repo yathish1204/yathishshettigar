@@ -21,7 +21,12 @@ function Picture({
         <input
           className={input}
           type="url"
-          value={value.image.startsWith('data:') ? '' : value.image}
+          value={
+            value.image.startsWith('data:') ||
+            value.image.startsWith('/ux-studies/')
+              ? ''
+              : value.image
+          }
           placeholder="https://"
           onChange={(e) => change({ ...value, image: e.target.value })}
         />

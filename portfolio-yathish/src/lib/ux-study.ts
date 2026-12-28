@@ -13,6 +13,7 @@ const picture = z
       .refine(
         (v) =>
           !v ||
+          /^\/ux-studies\/[a-z0-9-]+\.png$/.test(v) ||
           /^https:\/\/[^\s]+$/.test(v) ||
           /^data:image\/(png|jpeg|webp);base64,[a-zA-Z0-9+/]+=*$/.test(v),
         'Choose a PNG, JPEG, WebP or HTTPS image.',

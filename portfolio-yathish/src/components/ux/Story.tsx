@@ -54,14 +54,28 @@ export function Cover({
   item: Pick<Study, 'slug' | 'cover'>;
   compact?: boolean;
 }) {
-  if (item.cover.image)
-    return (
+  if (item.cover.image) {
+    const image = (
       <img
         src={item.cover.image}
         alt={item.cover.alt}
         className="rounded-xl w-full h-auto"
       />
     );
+    return compact || !item.cover.image.startsWith('/ux-studies/') ? (
+      image
+    ) : (
+      <a
+        className="block cursor-zoom-in"
+        href={item.cover.image}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={'Open full image: ' + item.cover.alt}
+      >
+        {image}
+      </a>
+    );
+  }
   if (item.slug === 'policy-evaluator') return <Fleet compact={compact} />;
   return null;
 }
@@ -112,14 +126,30 @@ export function Story({ item }: { item: Study }) {
               )}
             </dl>
           )}
-          {visual.image && (
-            <img
-              className="mt-6 rounded-xl w-full"
-              loading="lazy"
-              src={visual.image}
-              alt={visual.alt}
-            />
-          )}
+          {visual.image &&
+            (visual.image.startsWith('/ux-studies/') ? (
+              <a
+                className="block cursor-zoom-in"
+                href={visual.image}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={'Open full image: ' + visual.alt}
+              >
+                <img
+                  className="mt-6 rounded-xl w-full"
+                  loading="lazy"
+                  src={visual.image}
+                  alt={visual.alt}
+                />
+              </a>
+            ) : (
+              <img
+                className="mt-6 rounded-xl w-full"
+                loading="lazy"
+                src={visual.image}
+                alt={visual.alt}
+              />
+            ))}
         </section>
       ))}
     </article>

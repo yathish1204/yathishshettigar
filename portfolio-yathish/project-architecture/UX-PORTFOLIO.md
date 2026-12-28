@@ -8,4 +8,4 @@ Upload JPEG, WebP or PNG files up to 2 MB each, or paste hosted HTTPS image URLs
 
 Preview uses the current form without saving. Saving a draft hides that URL immediately, including when editing a previously published story. Choose Published and save to make it public. Concurrent edits use the last saved version.
 
-The bundled Policy Evaluator concept is visible until a record with slug policy-evaluator is saved. Edit it from the same admin list. Saving it as a draft hides the bundled example. No data is written on page load.
+The 15 independent projects live in src/content/ux-studies.ts. Each has a screen mockup and a workflow image in public/ux-studies. Open any study in the editor to save a database override. Existing database entries, including drafts, take precedence for matching slugs. No data is written on page load. Save a study as a draft to hide it. When updating the branch, edits previously saved in MongoDB remain intact.
