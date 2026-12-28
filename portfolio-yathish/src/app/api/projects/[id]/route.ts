@@ -42,7 +42,7 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
     const validation = projectUpdateSchema.safeParse(body);
 
     if (!validation.success) {
-      const errorMsg = validation.error.errors[0]?.message || 'Validation error';
+      const errorMsg = validation.error.issues[0]?.message || 'Validation error';
       return apiError('VALIDATION_ERROR', errorMsg, 400);
     }
 

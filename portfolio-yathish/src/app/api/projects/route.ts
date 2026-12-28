@@ -40,7 +40,7 @@ export async function POST(request: NextRequest) {
     const validation = projectSchema.safeParse(body);
 
     if (!validation.success) {
-      const errorMsg = validation.error.errors[0]?.message || 'Validation error';
+      const errorMsg = validation.error.issues[0]?.message || 'Validation error';
       return apiError('VALIDATION_ERROR', errorMsg, 400);
     }
 

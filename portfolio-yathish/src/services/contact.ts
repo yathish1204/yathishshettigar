@@ -13,7 +13,7 @@ export async function submitContactForm(input: ContactInput): Promise<{ success:
   // Server-side Zod validation
   const validation = contactSchema.safeParse(input);
   if (!validation.success) {
-    const errorMsg = validation.error.errors[0]?.message || 'Validation failed';
+    const errorMsg = validation.error.issues[0]?.message || 'Validation failed';
     return { success: false, message: errorMsg };
   }
 

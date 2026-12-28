@@ -23,7 +23,7 @@ export async function PATCH(request: NextRequest) {
     const validation = profileSchema.safeParse(body);
 
     if (!validation.success) {
-      const msg = validation.error.errors[0]?.message || 'Validation error';
+      const msg = validation.error.issues[0]?.message || 'Validation error';
       return apiError('VALIDATION_ERROR', msg, 400);
     }
 
