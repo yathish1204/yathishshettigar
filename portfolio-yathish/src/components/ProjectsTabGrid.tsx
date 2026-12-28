@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import React, { useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Project } from '@/types';
@@ -87,6 +88,7 @@ export function ProjectsTabGrid({ projects }: ProjectsTabGridProps) {
         onBack={activeTab === 'corporate' ? () => handleTabChange('personal') : undefined}
       />
 
+      <Link href="/ux-portfolio" className="inline-block font-semibold text-amber-800 dark:text-amber-400 hover:underline">Explore UX case studies →</Link>
       {/* Grid of Projects */}
       {displayedProjects.length === 0 ? (
         <div className="text-center py-16 px-4 rounded-2xl bg-white dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-800 shadow-sm">

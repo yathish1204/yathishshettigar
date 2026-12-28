@@ -28,6 +28,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { name: 'Dashboard', href: '/admin' },
     { name: 'Messages', href: '/admin/messages' },
     { name: 'Projects', href: '/admin/projects' },
+    { name: 'UX', href: '/admin/ux-portfolio' },
     { name: 'Experience', href: '/admin/experience' },
     { name: 'Skills', href: '/admin/skills' },
     { name: 'Certifications', href: '/admin/certifications' },
