@@ -14,8 +14,10 @@ export async function POST(request: NextRequest) {
     }
 
     const { username, password } = validation.data;
-    const ADMIN_USERNAME = process.env.ADMIN_USERNAME || 'Yathish1234';
-    const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'Yathish@Yathish1234';
+    const { ADMIN_USERNAME, ADMIN_PASSWORD, AUTH_SECRET } = process.env;
+    if (!ADMIN_USERNAME || !ADMIN_PASSWORD || !AUTH_SECRET) {
+      return apiError('CONFIGURATION', 'Admin login is not configured', 503);
+    }
 
     if (username !== ADMIN_USERNAME || password !== ADMIN_PASSWORD) {
       return apiError('UNAUTHORIZED', 'Invalid username or password', 401);
