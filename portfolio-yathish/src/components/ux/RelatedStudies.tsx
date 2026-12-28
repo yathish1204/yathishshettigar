@@ -216,9 +216,6 @@ export function RelatedStudies({
               )}
             </div>
             <div className="flex flex-1 flex-col gap-1.5 min-w-0">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-gradient-accent font-bold truncate">
-                {item.category}
-              </span>
               <h3 className="text-sm sm:text-[15px] font-semibold leading-snug line-clamp-2 text-zinc-900 dark:text-zinc-100 group-hover:text-amber-800 dark:group-hover:text-amber-400 transition-colors">
                 {item.title}
               </h3>

@@ -48,7 +48,9 @@ export default async function Portfolio({
                 }
               >
                 <Cover item={item} compact />
-                <h2 className="text-2xl font-semibold">{item.title}</h2>
+                <h2 className="text-2xl font-semibold line-clamp-2">
+                  {item.title}
+                </h2>
                 <span className={accent + " mt-auto"}>
                   Explore case study →
                 </span>
