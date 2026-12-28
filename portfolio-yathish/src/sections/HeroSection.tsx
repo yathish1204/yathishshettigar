@@ -2,6 +2,7 @@ import { Profile } from "@/types";
 import { HeroVideoPlayer } from "@/components/HeroVideoPlayer";
 import { GreetingText } from "@/components/GreetingText";
 import { ResumeButton } from "@/components/ResumeButton";
+import { Button } from "@/components";
 
 export function HeroSection({ profile }: { profile: Profile }) {
   const socialItems = [
@@ -90,8 +91,19 @@ export function HeroSection({ profile }: { profile: Profile }) {
 
           {/* CTA & Social Links */}
           <div className="pt-1 sm:pt-2 space-y-4 sm:space-y-6">
-            <div>
+            <div className="flex gap-4 flex-wrap">
               <ResumeButton />
+              <Button
+                href="/ux-portfolio"
+                variant="primary"
+                className="text-nowrap"
+                size="md"
+                data-cta="ux_portfolio"
+                data-cta-type="navigation"
+                data-cta-location="ux"
+              >
+                UX Portfolio{" "}
+              </Button>
             </div>
 
             {/* Social Share Icons Row */}
